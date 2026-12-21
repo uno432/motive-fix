@@ -5,7 +5,7 @@ Thanks for helping! This project is deliberately small, so it's easy to find you
 ## Quick start
 
 ```bat
-git clone https://github.com/<you>/motive-fix.git
+git clone https://github.com/Unofrfr/motive-fix.git
 cd motive-fix
 build.cmd
 dist\MotiveFix.exe
