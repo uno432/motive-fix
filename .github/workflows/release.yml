@@ -1,0 +1,32 @@
+name: Release
+
+# Push a tag like v0.2.0 to build MotiveFix.exe and publish a GitHub release with it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: dotnet build src/MotiveFix/MotiveFix.csproj -c Release -o dist --nologo
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/MotiveFix.exe -Algorithm SHA256).Hash
+          "$hash  MotiveFix.exe" | Out-File -Encoding ascii dist/MotiveFix.exe.sha256
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/MotiveFix.exe
+            dist/MotiveFix.exe.sha256
+          generate_release_notes: true

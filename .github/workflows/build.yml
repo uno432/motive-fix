@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with the .NET SDK
+        run: dotnet build src/MotiveFix/MotiveFix.csproj -c Release -o dist --nologo
+
+      # Contributors without the SDK build with the C# compiler that ships with Windows (C# 5).
+      # Make sure the code keeps compiling there too.
+      - name: Build with the compiler built into Windows
+        shell: cmd
+        run: build.cmd legacy
+
+      - name: Upload MotiveFix.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: MotiveFix-${{ github.sha }}
+          path: dist/MotiveFix.exe
+          if-no-files-found: error

@@ -1,0 +1,36 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MOTIVE FIX version
+      description: Right-click MotiveFix.exe → Properties → Details → Product version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Microphone and firmware version
+      placeholder: MV7+, firmware 1.6.0.1
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 10 22H2 / Windows 11 24H2
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Is the official MOTIV Mix app running at the same time? Any other audio software (Voicemeeter, OBS, …)?

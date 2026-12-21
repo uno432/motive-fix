@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+dist/
+*.exe
+*.pdb
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Personal presets (keep the example)
+presets/*.json
+!presets/example.json

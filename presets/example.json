@@ -1,0 +1,23 @@
+{
+  "mute": "off",
+  "mute-button": "on",
+  "auto-level": "off",
+  "gain": 7.0,
+  "gain-lock": "off",
+  "compressor": "light",
+  "limiter": "on",
+  "monitor-mic": 0,
+  "monitor-playback": 100,
+  "tone": 0,
+  "reverb": "off",
+  "reverb-monitoring": "off",
+  "reverb-type": "plate",
+  "reverb-intensity": 33,
+  "denoiser": "on",
+  "popper-stopper": "on",
+  "high-pass": "75hz",
+  "led-behavior": "solid",
+  "led-brightness": "high",
+  "meter-theme": "shure",
+  "led-color": "#B2FF33"
+}

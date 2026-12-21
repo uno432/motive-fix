@@ -1,0 +1,29 @@
+name: Support for another microphone
+description: Help add a Shure mic other than the MV7+
+labels: [device-support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md#adding-support-for-another-microphone) for how to collect this information.
+        **Please don't post your mic's serial number.**
+  - type: input
+    id: model
+    attributes:
+      label: Microphone model and firmware
+      placeholder: MV7X, firmware 1.2.3
+    validations:
+      required: true
+  - type: textarea
+    id: ids
+    attributes:
+      label: Hardware IDs
+      description: Device Manager → your mic's HID entries → Properties → Details → Hardware Ids
+      placeholder: HID\VID_14ED&PID_1012&MI_00&Col01 ...
+    validations:
+      required: true
+  - type: textarea
+    id: capture
+    attributes:
+      label: Captures or decoded settings (optional)
+      description: Addresses and values you saw while changing settings in the official app, or an attached USB capture.
