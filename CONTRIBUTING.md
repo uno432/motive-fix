@@ -26,8 +26,10 @@ src/MotiveFix/
   Controls.cs      owner-drawn dark controls: ToggleSwitch, Segmented, Slider
   Settings.cs      the settings map: name, address, encoding for every setting
   Mv7Device.cs     USB HID transport + protocol (framing, CRC, get/set, notifications)
+  app.ico          app icon (exe, title bar, taskbar)
 docs/
   PROTOCOL.md      everything known about the MV7+ control protocol
+  logo.svg         the logo as a vector file
 ```
 
 ### How a setting flows

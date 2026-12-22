@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- App icon and logo.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added

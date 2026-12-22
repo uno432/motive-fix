@@ -56,7 +56,7 @@ namespace MotiveFix
             AutoScaleMode = AutoScaleMode.None;
             StartPosition = FormStartPosition.CenterScreen;
             MaximizeBox = false;
-            Icon = MakeIcon();
+            Icon = LoadIcon();
 
             int width = S(430);
             int height = Math.Min(S(820), Screen.PrimaryScreen.WorkingArea.Height - S(40));
@@ -488,25 +488,11 @@ namespace MotiveFix
             try { SetWindowTheme(content.Handle, "DarkMode_Explorer", null); } catch { }     // dark scrollbar
         }
 
-        static Icon MakeIcon()
+        // app.ico is embedded with this resource name by both the csproj and build.cmd.
+        static Icon LoadIcon()
         {
-            using (var bmp = new Bitmap(32, 32))
-            {
-                using (var g = Graphics.FromImage(bmp))
-                {
-                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                    using (var b = new SolidBrush(Theme.Accent)) g.FillEllipse(b, 1, 1, 30, 30);
-                    using (var b = new SolidBrush(Theme.AccentText))
-                    {
-                        g.FillRectangle(b, 12, 6, 8, 14);
-                        g.FillEllipse(b, 12, 2 + 2, 8, 6);
-                        g.FillEllipse(b, 12, 16, 8, 6);
-                        g.FillRectangle(b, 15, 21, 2, 5);
-                        g.FillRectangle(b, 11, 25, 10, 2);
-                    }
-                }
-                return Icon.FromHandle(bmp.GetHicon());
-            }
+            using (var s = typeof(MainForm).Assembly.GetManifestResourceStream("MotiveFix.app.ico"))
+                return new Icon(s);
         }
 
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);

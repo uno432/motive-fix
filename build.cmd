@@ -23,6 +23,8 @@ echo .NET SDK not found, using the compiler built into Windows.
 set FW=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319
 "%FW%\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ ^
   /win32manifest:src\MotiveFix\app.manifest ^
+  /win32icon:src\MotiveFix\app.ico ^
+  /resource:src\MotiveFix\app.ico,MotiveFix.app.ico ^
   /out:"%OUT%\MotiveFix.exe" ^
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
   /recurse:src\MotiveFix\*.cs

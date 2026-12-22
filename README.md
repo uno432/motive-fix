@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="MOTIVE FIX logo" width="96">
+
 # MOTIVE FIX
 
 **A tiny, native Windows app for controlling the Shure MV7+ microphone. No Electron, no installer, no virtual audio driver.**
